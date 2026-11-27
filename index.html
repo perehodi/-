@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Анна & Михаил — приглашение</title>
+<style>
+:root{--ink:#34312d;--muted:#77736d;--paper:#fbf9f4;--olive:#686b43;--gold:#b59a6b;--line:#d8d2c8;--wine:#603b43}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+#intro{position:fixed;inset:0;z-index:20;background:#f8f5ef;display:grid;place-items:center;overflow:hidden;transition:opacity 1.15s ease,visibility 1.15s}
+#intro.gone{opacity:0;visibility:hidden;pointer-events:none}
+.intro-inner{width:min(90vw,540px);text-align:center;position:relative;padding:38px 24px}
+.intro-eyebrow,.eyebrow{font:10px/1.6 system-ui,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#8b806e}
+.intro-title{font-size:clamp(43px,10vw,76px);font-weight:400;line-height:.98;margin:24px 0;color:#3d3534}
+.intro-title i{font-size:.55em;color:var(--olive);font-style:italic}
+.intro-rule{width:90px;height:1px;background:var(--gold);margin:25px auto}
+.intro-sub{font-size:15px;line-height:1.8;color:#77716b}
+.open-btn{margin-top:28px;border:1px solid #8a785d;background:transparent;color:#62533f;padding:15px 28px;letter-spacing:2px;font:11px system-ui;text-transform:uppercase;transition:.35s}
+.open-btn:hover{background:#686b43;color:white;box-shadow:0 12px 30px #686b4326;transform:translateY(-3px)}
+.intro-flower{position:absolute;color:#c5b69a;font-size:70px;opacity:.5;animation:float 7s ease-in-out infinite}
+.intro-flower.a{left:4%;top:12%}.intro-flower.b{right:4%;bottom:12%;animation-delay:-3s}
+@keyframes float{50%{transform:translateY(-15px) rotate(8deg)}}
+#site{opacity:0;transform:translateY(25px);transition:opacity 1.2s,transform 1.2s}
+#site.visible{opacity:1;transform:none}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;border-bottom:1px solid #e8e2d9;font-size:12px;letter-spacing:1px}
+.topbar .monogram{font-size:21px;color:var(--olive);font-style:italic}
+.hero{min-height:90vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:70px 20px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:min(78vw,520px);height:min(78vw,520px);border:1px solid #ded5c7;border-radius:50%;opacity:.6}
+.hero:after{content:"";position:absolute;width:min(66vw,440px);height:min(66vw,440px);border:1px solid #e9e1d5;border-radius:50%}
+.hero-content{position:relative;z-index:1;max-width:560px}
+.hero .date{font:11px system-ui;letter-spacing:3px;color:var(--olive)}
+.hero h1{font-size:clamp(54px,12vw,100px);font-weight:400;line-height:.92;margin:28px 0}
+.hero h1 span{display:block;font-size:.48em;font-style:italic;color:var(--olive);margin:12px}
+.hero p{font-size:16px;line-height:1.8;color:#77716b}
+.hero .scroll{margin-top:55px;font:10px system-ui;letter-spacing:2px;color:#92836d}
+.section{padding:90px 20px;max-width:900px;margin:auto;text-align:center}
+.section h2{font-size:clamp(30px,6vw,48px);font-weight:400;margin:14px 0 22px}
+.section p{font:14px/1.9 system-ui;color:#77716b;max-width:590px;margin:0 auto}
+.ornament{color:var(--gold);font-size:25px;margin:20px}
+.timeline-wrap{max-width:780px;margin:35px auto 0;position:relative;text-align:left;padding:0 12px}
+.timeline-line{position:absolute;top:15px;bottom:15px;left:50%;width:1px;background:#d6d0c6;transform:translateX(-50%)}
+.timeline-fill{position:absolute;top:15px;left:50%;width:2px;height:0;background:linear-gradient(#c9aa75,#7b7b4e);transform:translateX(-50%);box-shadow:0 0 8px #c9aa7566}
+.timeline-dot{position:absolute;left:50%;top:15px;width:15px;height:15px;border-radius:50%;background:#c9aa75;border:4px solid #fbf9f4;box-shadow:0 0 0 1px #b69a6b,0 0 15px #d4b37a;transform:translate(-50%,0);z-index:3}
+.timeline-dot:after{content:"";position:absolute;inset:-8px;border:1px solid #c7a773;border-radius:50%;animation:pulse 2.4s infinite}
+@keyframes pulse{50%{transform:scale(1.3);opacity:.25}}
+.event{width:50%;padding:0 34px 65px;position:relative;opacity:.28;transform:translateY(28px);transition:opacity .85s,transform .85s}
+.event.active{opacity:1;transform:none}.event:nth-of-type(even){margin-left:50%;text-align:left}
+.event:nth-of-type(odd){text-align:right}
+.event:after{content:"";position:absolute;top:22px;width:8px;height:8px;border-radius:50%;background:#c9c1b6;border:1px solid #a99a83}
+.event:nth-of-type(odd):after{right:-4px}.event:nth-of-type(even):after{left:-4px}
+.event.active:after{background:#c7a773;box-shadow:0 0 12px #c7a773}
+.event .drawing{width:160px;height:112px;display:block;margin:0 0 16px auto;color:#37332f;transition:transform .8s}
+.event:nth-of-type(even) .drawing{margin-left:0;margin-right:auto}
+.event.active .drawing{transform:translateY(-4px) scale(1.04)}
+.event .time{font:11px system-ui;letter-spacing:2px;color:#8c795d}
+.event h3{font-size:clamp(21px,4vw,30px);font-style:italic;font-weight:400;margin:10px 0}
+.event p{font:12px/1.7 system-ui;color:#817a72;margin:0;max-width:260px;display:inline-block}
+.event:nth-of-type(even) p{margin-right:auto}
+.timeline-end{text-align:center;color:var(--gold);padding:10px 0 0;font-size:25px}
+.details{background:#f0ede5;padding:80px 20px}
+.details-inner{max-width:900px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.detail-card{border:1px solid #d9d0c2;padding:35px 25px;text-align:center;background:#f8f6f0;transition:transform .6s,box-shadow .6s}
+.detail-card:hover{transform:translateY(-7px);box-shadow:0 18px 35px #6b604515}
+.detail-card h3{font-size:25px;font-weight:400;margin:14px 0}
+.palette{display:flex;justify-content:center;gap:12px;margin:22px}
+.palette span{width:30px;height:30px;border-radius:50%;border:1px solid #fff;box-shadow:0 0 0 1px #ddd}
+.rsvp-section{padding:90px 20px;text-align:center}
+.rsvp-card{max-width:520px;margin:30px auto 0;padding:35px;background:#fff;border:1px solid #e0d8cb;box-shadow:0 25px 65px #4e40330d}
+.formgrid{display:grid;gap:12px;margin-top:22px}
+.formgrid input,.formgrid select,.formgrid textarea{width:100%;padding:14px;border:1px solid #ddd4c8;background:#fbfaf7;color:#423a35}
+.formgrid button{padding:15px;background:var(--olive);border:0;color:#fff;letter-spacing:1.5px;font:11px system-ui}
+#thanks{display:none;color:var(--olive);margin-top:15px}
+footer{text-align:center;padding:45px 20px;background:#e9e5dc;color:#7a715f;font-style:italic}
+.admin-launch{position:fixed;right:15px;bottom:15px;z-index:8;border:1px solid #b9a98c;background:#f8f5ef;color:#64533c;padding:11px 15px;font:11px system-ui;box-shadow:0 5px 22px #0001}
+#admin{display:none;position:fixed;inset:0;z-index:30;background:#f7f4ed;overflow:auto;padding:25px; font-family:system-ui,sans-serif}
+.admin-inner{max-width:800px;margin:auto}.admin-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.admin-head h2{font:32px Georgia,serif}.close-admin{border:1px solid #b5a68e;background:transparent;padding:10px}
+.admin-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
+.stat{background:#fff;border:1px solid #e4dbcd;padding:16px;text-align:center}.stat b{display:block;font-size:26px;color:var(--olive)}
+.guest-row{padding:15px;background:#fff;border:1px solid #e4dbcd;margin:10px 0;font-size:13px}.guest-row small{display:block;color:#777;margin-top:6px}
+@media(max-width:600px){.hero{min-height:78vh}.section{padding:65px 20px}.event{padding:0 19px 55px}.event .drawing{width:125px;height:95px}.details-inner{grid-template-columns:1fr}.timeline-wrap{padding:0 2px}.event p{font-size:11px}}
+</style>
+</head>
+<body>
+<div id="intro">
+ <span class="intro-flower a">✧</span><span class="intro-flower b">❧</span>
+ <div class="intro-inner">
+  <div class="intro-eyebrow">Свадебное приглашение</div>
+  <div class="intro-rule"></div>
+  <div style="font-size:20px;color:#9e8d70">❦</div>
+  <h1 class="intro-title">Анна <i>&</i><br>Михаил</h1>
+  <div class="intro-rule"></div>
+  <p class="intro-sub">Будем счастливы разделить<br>этот день с вами</p>
+  <button class="open-btn" id="openInvite">Открыть приглашение</button>
+ </div>
+</div>
+<div id="site">
+<header class="topbar"><span>12 · 06 · 2027</span><span class="monogram">A & M</span><span>Свадьба</span></header>
+<section class="hero">
+ <div class="hero-content">
+  <div class="eyebrow">Наша история любви</div>
+  <h1>Анна <span>&</span> Михаил</h1>
+  <p>Приглашаем вас на самый важный<br>и прекрасный день нашей жизни</p>
+  <div class="ornament">❦</div>
+  <div class="date">12 ИЮНЯ · 2027</div>
+  <div class="scroll">ПРОКРУТИТЕ ВНИЗ ↓</div>
+ </div>
+</section>
+<section class="section">
+ <div class="eyebrow">Дорогие наши</div><h2>Будьте рядом</h2>
+ <p>Есть моменты, которые хочется разделить с самыми близкими. Наш день — именно такой. Мы будем счастливы видеть вас рядом, чтобы вместе сохранить этот день в памяти.</p>
+ <div class="ornament">✧</div>
+</section>
+<section class="section" style="padding-top:25px">
+ <div class="eyebrow">План нашего дня</div><h2>От встречи до танца</h2>
+ <p>Следуйте за золотым светом — он проведёт вас через самые важные мгновения.</p>
+ <div class="timeline-wrap" id="timeline">
+  <div class="timeline-line"></div><div class="timeline-fill" id="lineFill"></div><div class="timeline-dot" id="lineDot"></div>
+  <article class="event active">
+   <svg class="drawing" viewBox="0 0 180 120" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M25 94h130M42 94V52l31-20 31 20v42M104 52l31-12 18 18v36M55 94V67q18-24 36 0v27M63 94V70h20v24M116 94V68h24v26M67 52h12M74 32V15l9 17M70 15h8M74 7v8M39 52h70M29 95l-7 9h138l-7-9"/><path d="M16 104h148M34 110h112"/><path d="M18 82q-7-6-2-14 8-7 13 0M155 78q10-8 14 2 2 6-5 10"/></svg>
+   <div class="time">15:30</div><h3>Сбор гостей</h3><p>Встречаемся у старинной усадьбы, обнимаемся и разделяем первые радостные минуты.</p>
+  </article>
+  <article class="event">
+   <svg class="drawing" viewBox="0 0 180 120" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M45 83c-8-22 8-43 27-43 14 0 23 11 23 25 0 12-6 21-16 29-8 6-17 10-25 7-7-3-10-10-9-18z"/><path d="M72 40c-5-8-3-17 4-21 7 3 10 10 8 18M88 51l24-17M112 34l9 9M92 68l24 26M115 94l9-4M55 54l-14-10M41 44l-5 9"/><path d="M101 55c11-10 26-8 33 2 7 11 3 25-8 33-10 8-21 8-31 2"/><path d="M116 56l10 10-9 10-10-10z"/><path d="M24 104h132M33 110h114"/></svg>
+   <div class="time">16:00</div><h3>Церемония</h3><p>Обещания, кольца и тот самый момент, когда начинается наша семья.</p>
+  </article>
+  <article class="event">
+   <svg class="drawing" viewBox="0 0 180 120" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="90" cy="74" rx="60" ry="20"/><path d="M30 74v17q60 28 120 0V74M43 75v15M137 75v15"/><path d="M58 62v-9h12v9M64 53V39M61 39h6M90 55v-17M86 38h8M112 62v-9h12v9"/><ellipse cx="64" cy="73" rx="10" ry="4"/><ellipse cx="116" cy="73" rx="10" ry="4"/><path d="M83 76q7-10 14 0l-7 7zM20 50q-7-12 3-18 10 4 7 15M153 48q-7-13 4-19 10 5 5 15"/><path d="M18 96h144"/></svg>
+   <div class="time">17:00</div><h3>Праздничный ужин</h3><p>Вкусные блюда, тёплые тосты и уютный вечер в кругу любимых людей.</p>
+  </article>
+  <article class="event">
+   <svg class="drawing" viewBox="0 0 180 120" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M57 30q-9-9-2-17 10 2 9 14M118 30q9-9 2-17-10 2-9 14"/><circle cx="65" cy="34" r="13"/><circle cx="115" cy="34" r="13"/><path d="M65 47v18l-17 33M65 65l15 18M115 47v18l17 33M115 65l-15 18"/><path d="M48 99l-7 7M132 99l7 7M80 83q10 10 20 0M34 62q-9-9-1-18M146 62q9-9 1-18"/><path d="M90 19v13M84 26h12M20 108h140"/></svg>
+   <div class="time">19:00</div><h3>Первый танец</h3><p>Музыка стихает, свет становится мягче, и весь мир остаётся только для нас.</p>
+  </article>
+  <article class="event">
+   <svg class="drawing" viewBox="0 0 180 120" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M47 93h86V74H47zM57 74V54h66v20M68 54V38h44v16M80 38V24h20v14"/><path d="M82 24q-6-8 0-13 8 3 4 13M98 24q6-8 0-13-8 3-4 13"/><path d="M61 62h58M72 46h36M47 93l-8 8h102l-8-8"/><path d="M90 24v-8M83 16h14M28 52q-7-8 2-14 9 5 4 13M148 52q7-8-2-14-9 5-4 13"/></svg>
+   <div class="time">21:00</div><h3>Свадебный торт</h3><p>Загадываем желание, делим первый кусочек и продолжаем наш праздник.</p>
+  </article>
+  <div class="timeline-end">✦</div>
+ </div>
+</section>
+<section class="details">
+ <div class="details-inner">
+  <div class="detail-card"><div class="eyebrow">Место встречи</div><h3>Загородная усадьба</h3><p style="font:12px/1.8 system-ui;color:#777">Москва · адрес будет добавлен</p><div class="ornament">⌖</div><p style="font:11px system-ui">Здесь будет ссылка на карту</p></div>
+  <div class="detail-card"><div class="eyebrow">Дресс-код</div><h3>Тёплая палитра</h3><p style="font:12px/1.8 system-ui;color:#777">Будем рады элегантным оттенкам</p><div class="palette"><span style="background:#d6c1a8"></span><span style="background:#886052"></span><span style="background:#a77d83"></span><span style="background:#77745c"></span></div></div>
+ </div>
+</section>
+<section class="rsvp-section">
+ <div class="eyebrow">Нам важно знать</div><h2 style="font-size:clamp(30px,6vw,46px);font-weight:400">Вы будете с нами?</h2>
+ <p style="font:13px system-ui;color:#777">Пожалуйста, подтвердите присутствие до 25 мая</p>
+ <div class="rsvp-card"><div class="ornament">❦</div><form class="formgrid" id="rsvpForm"><input required placeholder="Ваше имя и фамилия"><select><option>С радостью приду</option><option>К сожалению, не смогу</option></select><select><option>1 гость</option><option>2 гостя</option><option>3 гостя</option><option>4 гостя</option></select><textarea rows="3" placeholder="Пожелания или комментарий"></textarea><button type="submit">Отправить ответ</button></form><div id="thanks">Спасибо! Ваш ответ принят в демо-режиме.</div></div>
+</section>
+<footer>С любовью, Анна & Михаил · 12.06.2027</footer>
+</div>
+<button class="admin-launch" id="adminOpen">Блокнот ответов</button>
+<div id="admin"><div class="admin-inner"><div class="admin-head"><h2>Блокнот ответов</h2><button class="close-admin" id="adminClose">Закрыть ×</button></div><p style="color:#777;font-size:13px">Демонстрационные ответы гостей. В версии для публикации подключим закрытый доступ и базу данных.</p><div class="admin-stats"><div class="stat"><b id="yesCount">2</b>Придут</div><div class="stat"><b id="noCount">1</b>Не смогут</div><div class="stat"><b id="allCount">3</b>Ответов</div></div><input id="searchGuest" placeholder="Поиск по имени" style="width:100%;padding:13px;border:1px solid #ddd;background:#fff"><div id="guestRows"></div></div></div>
+<script>
+const intro=document.getElementById('intro'),site=document.getElementById('site');
+document.getElementById('openInvite').addEventListener('click',()=>{intro.style.transform='scale(1.04)';intro.style.opacity='0';setTimeout(()=>{intro.classList.add('gone');site.classList.add('visible');window.scrollTo({top:0,behavior:'smooth'})},650)});
+const timeline=document.getElementById('timeline'),fill=document.getElementById('lineFill'),dot=document.getElementById('lineDot'),events=[...document.querySelectorAll('.event')];
+function updateTimeline(){const r=timeline.getBoundingClientRect(),scrollY=window.scrollY,top=r.top+scrollY,bottom=top+r.height;const focus=scrollY+innerHeight*.55;let p=Math.max(0,Math.min(1,(focus-top)/(bottom-top)));const h=Math.max(0,(r.height-30)*p);fill.style.height=h+'px';dot.style.top=(15+h)+'px';events.forEach(e=>{const er=e.getBoundingClientRect();e.classList.toggle('active',er.top<innerHeight*.72&&er.bottom>innerHeight*.18)})}
+window.addEventListener('scroll',updateTimeline,{passive:true});window.addEventListener('resize',updateTimeline);updateTimeline();
+const guests=[{name:'Екатерина Смирнова',status:'Придёт',count:2,note:'Будем вдвоём, спасибо за приглашение!'},{name:'Игорь Петров',status:'Придёт',count:1,note:'С удовольствием буду!'},{name:'Мария Волкова',status:'Не сможет',count:0,note:'К сожалению, буду в отъезде.'}];
+function renderGuests(){let q=document.getElementById('searchGuest').value.toLowerCase();let rows=guests.filter(g=>g.name.toLowerCase().includes(q));document.getElementById('guestRows').innerHTML=rows.map(g=>`<div class="guest-row"><b>${g.name}</b><span style="float:right;color:#686b43">${g.status}${g.count?' · '+g.count+' гост.':''}</span><small>${g.note||'Комментарий не оставлен'}</small></div>`).join('')||'<p>Ничего не найдено</p>';document.getElementById('yesCount').textContent=guests.filter(g=>g.status==='Придёт').length;document.getElementById('noCount').textContent=guests.filter(g=>g.status==='Не сможет').length;document.getElementById('allCount').textContent=guests.length}
+document.getElementById('adminOpen').onclick=()=>{document.getElementById('admin').style.display='block';renderGuests()};document.getElementById('adminClose').onclick=()=>document.getElementById('admin').style.display='none';document.getElementById('searchGuest').addEventListener('input',renderGuests);
+document.getElementById('rsvpForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('thanks').style.display='block'});
+</script>
+</body></html>
